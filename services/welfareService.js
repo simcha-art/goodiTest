@@ -78,6 +78,9 @@ export const welfareService = {
         const welfareId = await welfareRepo.create(welfare);
         return { _id: welfareId, ...welfare };
     },
+
+    getBySoldierId: async (soldierId) => {
+        const welfareDoc = await welfareRepo.getBySoldierId(+soldierId);
+        return welfareDoc
+    },
 };
-
-
