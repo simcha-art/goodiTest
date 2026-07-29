@@ -1,10 +1,23 @@
 import express from "express";
+import { createNewWelfare } from "../controllers/welfaresController.js";
+const router = express.Router();
 
-const router = express.Router()
-
-router.post("/:soldierId/benefits", (req, res, next) => res.send('did not implemented'))
-router.patch('/:soldierId/benefits', (req, res, next) => res.send('did not implemented'))
-router.get('/:soldierId/benefits', (req, res, next) => res.send('did not implemented'))
+router.post("/:soldierId/benefits", (req, res, next) => createNewWelfare(req, res, next));
 
 
-export default router
+
+
+
+
+
+
+
+
+router.patch("/:soldierId/benefits", (req, res, next) =>
+    res.send("did not implemented"),
+);
+router.get("/:soldierId/benefits", (req, res, next) =>
+    res.send("did not implemented"),
+);
+
+export default router;

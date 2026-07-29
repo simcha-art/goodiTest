@@ -19,6 +19,5 @@ const repo = {
     }
 }
 
-// console.log(await repo.create({name: "simcha", soldierId: 8}))
-console.log(await repo.update(8, {name: "moshe", welfare: "error"}))
-console.log(await repo.getBySoldierId(8))
+
+export default repo

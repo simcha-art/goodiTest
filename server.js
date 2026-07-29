@@ -12,8 +12,8 @@ app.use(logger)
 app.use("/soldiers", soldiersRouter)
 app.use("/budget", budgetRouter)
 
-app.get("/health", (req, res) => {
-    res.send("Server is on")
+app.get("/health", (req, res, next) => {
+    res.end("Server is on")
 })
 
 

@@ -14,10 +14,10 @@ reason: the document contains lists and objects, which more fits mongodb.
 
 | feild              | type                                  | goal                                                                                           |
 | ------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| id                 | int                                   | identifier of the document                                                                     |
+| id                 | objectId                                  | identifier of the document                                                                     |
 | soldierId          | int                                   | the soldier who has the welfare                                                                |
 | unit               | string                                | the unit of the soldier                                                                        |
-| currentBenefitType | string ("giftCart", "dininigHall", ?) | the welfare the soldier has                                                                    |
+| currentBenefitType | string ("giftCard", "dininigHall", ?) | the welfare the soldier has                                                                    |
 | history            | list[objects of benefitPeriod]        | all benefits the soldier had (anytime he get a new benefit, it added imidietly to the history) |
 
 ---
