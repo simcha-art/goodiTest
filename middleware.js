@@ -5,7 +5,7 @@ function logger(req, res, next) {
 
 function errorHandler(err, req, res, next) {
     console.log(err)
-    res.status(err.status || 500).send({error: err.message || "Internal server error"})
+    res.status(err.status || 500).send(JSON.stringify({error: err.message || "Internal server error"}))
 }
 
 export {logger, errorHandler}

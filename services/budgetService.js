@@ -1,6 +1,12 @@
-import z, { file } from "zod";
+import z from "zod";
 import budgetsRepo from "../repos/budgetsRepo.js";
-import { transactionsService } from "./transactionService.js";
+import transactionsRepo from "../repos/transactionsRepo.js";
+
+const newTransaction = z.object({
+    amount: z.number().min(0),
+    reason: z.string()
+})
+
 
 const newBudget = z.object({
     unit: z.string(),
@@ -9,7 +15,7 @@ const newBudget = z.object({
     allocatedAmount: z.number().int(),
 });
 
-export const budgetService = {
+const budgetService = {
     create: async (body) => {
         // valid data
         console.log("validation data");
@@ -61,3 +67,74 @@ export const budgetService = {
         return budgets
     }
 };
+
+
+var transactionsService = {
+    getByBudgetId: async (budgetId) => {
+        let err;
+        budgetId = Number(budgetId);
+        if (Number.isNaN(budgetId)) {
+            err = new Error("budgetId must be a number");
+            err.status = 400;
+            throw err;
+        }
+        const result = await budgetsRepo.getById(budgetId)
+        if (result.error) throw result.error
+        if (result.data.length === 0) {
+            err = new Error(`Budget ${budgetId} not found`)
+            err.status = 404
+            throw err
+        }
+        const { data, error } = await transactionsRepo.getByBudgetId(budgetId);
+        if (error) {
+            throw error;
+        }
+        return data;
+    },
+    
+    create: async (budgetId, body) => {
+        let err;
+        // validation of data recieved
+        if (!body.reason) body.reason = ""
+        const result = newTransaction.safeParse(body)
+        if (!result.success) {
+            const err = new Error(result.error.message)
+            err.status = 400
+            throw err
+        }
+        // finding the budget of this transaction
+        const {data, error} = await budgetsRepo.getById(budgetId)
+        if (error) throw error
+        const budget = data[0]
+        if (!budget) {
+            console.log("budget: ", budget)
+            err = new Error(`budget ${budgetId} not found`)
+            err.status = 404
+            throw err
+        }
+        // finding the remaining amount that can be spent
+        const allBudgetData = await budgetService.get(budget)
+        const budgetData = allBudgetData[0]
+        console.log(budgetData)
+        const {remainingAmount} = budgetData
+        const {amount, reason} = body
+        if (amount > remainingAmount) {
+            err = new Error(JSON.stringify({error: `amount is more then remainingAmount`, remainingAmount}))
+            err.status = 422
+            throw err
+        }
+        // creating transaction
+        const result1 = await transactionsRepo.create({budgetId, amount, reason})
+        console.log(result1)
+        if (result1.error) throw result1.error
+        console.log("final: ", result1.data)
+        return result1.data[0]
+
+
+
+        
+        
+    }
+};
+
+export { transactionsService, budgetService };

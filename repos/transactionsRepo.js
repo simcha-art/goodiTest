@@ -2,7 +2,8 @@ import { transactions } from "../db/supabase.js";
 
 const repo = {
     create: async (transaction) => {
-        const {data, error} = transactions.insert(transaction).select()
+        const {data, error} = await transactions.insert(transaction).select()
+        console.log("from repo: ", data, error)
         return {data, error}
     },
     getByBudgetId: async(budgetId) => {

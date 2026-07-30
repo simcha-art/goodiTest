@@ -1,5 +1,7 @@
-import { budgetService } from "../services/budgetService.js";
-import { transactionsService } from "../services/transactionService.js";
+import {
+    budgetService,
+    transactionsService,
+} from "../services/budgetService.js";
 
 async function createNewBudget(req, res, next) {
     try {
@@ -13,11 +15,23 @@ async function createNewBudget(req, res, next) {
 
 async function findBudgets(req, res, next) {
     try {
-        const budgets = await budgetService.get(req.query)
-        res.send(JSON.stringify(budgets, null, 2))
+        const budgets = await budgetService.get(req.query);
+        res.send(JSON.stringify(budgets, null, 2));
     } catch (error) {
-        next(error)        
-    }    
+        next(error);
+    }
+}
+
+async function createNewTransaction(req, res, next) {
+    try {
+        const newTrans = await transactionsService.create(
+            +req.params.id,
+            req.body,
+        );
+        res.send(JSON.stringify(newTrans, null, 2));
+    } catch (error) {
+        next(error);
+    }
 }
 
 async function getTransactionsByBudgetId(req, res, next) {
@@ -31,4 +45,9 @@ async function getTransactionsByBudgetId(req, res, next) {
     }
 }
 
-export { createNewBudget, getTransactionsByBudgetId, findBudgets };
+export {
+    createNewBudget,
+    getTransactionsByBudgetId,
+    findBudgets,
+    createNewTransaction,
+};
