@@ -79,8 +79,13 @@ export const welfareService = {
         return { _id: welfareId, ...welfare };
     },
 
-    getBySoldierId: async (soldierId) => {
-        const welfareDoc = await welfareRepo.getBySoldierId(+soldierId);
-        return welfareDoc
+    getBySoldierId: (soldierId) => {
+        soldierId = Number(soldierId)
+        if (Number.isNaN(soldierId)) {
+            const err = new Error("soldierId must be a number")
+            err.status = 422
+            throw err
+        }
+        return welfareRepo.getBySoldierId(soldierId);
     },
 };

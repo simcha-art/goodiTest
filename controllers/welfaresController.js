@@ -26,8 +26,7 @@ export async function createNewWelfare(req, res, next) {
 
 export async function getWelfareBySoldierId(req, res, next) {
     try {
-        const soldierId = +req.params.soldierId
-        const welfareDoc = await welfareRepo.getBySoldierId(soldierId)
+        const welfareDoc =  await welfareService.getBySoldierId(req.params.soldierId)
         res.send(welfareDoc)
     } catch (error) {
         next(error)
