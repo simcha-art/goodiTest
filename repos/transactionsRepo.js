@@ -10,3 +10,5 @@ const repo = {
         return {data, error}
     }
 }
+
+export default repo
