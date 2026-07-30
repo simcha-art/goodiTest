@@ -6,8 +6,8 @@ const repo = {
         const {data, error} = await budgets.insert(budget).select()
         return {data, error}
     }, 
-    get: async () => {
-        const {data, error} = await budgets.select()
+    get: async (filter) => {
+        const {data, error} = await budgets.select().match(filter)
         return {data, error}
     },
     getById: async (budgetId) => {
@@ -16,3 +16,5 @@ const repo = {
 }
 
 export default repo
+
+
