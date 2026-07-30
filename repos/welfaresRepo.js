@@ -15,7 +15,7 @@ const repo = {
     },
     update: async (soldierId, welfare) => {
         const result = await welfares.updateOne({soldierId}, {$set: welfare})
-        return result
+        return result.modifiedCount === 1
     }
 }
 
