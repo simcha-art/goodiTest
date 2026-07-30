@@ -11,6 +11,15 @@ async function createNewBudget(req, res, next) {
     }
 }
 
+async function findBudgets(req, res, next) {
+    try {
+        const budgets = await budgetService.get(req.query)
+        res.send(JSON.stringify(budgets, null, 2))
+    } catch (error) {
+        next(error)        
+    }    
+}
+
 async function getTransactionsByBudgetId(req, res, next) {
     try {
         const transactions = await transactionsService.getByBudgetId(
@@ -22,4 +31,4 @@ async function getTransactionsByBudgetId(req, res, next) {
     }
 }
 
-export { createNewBudget, getTransactionsByBudgetId };
+export { createNewBudget, getTransactionsByBudgetId, findBudgets };

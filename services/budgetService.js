@@ -1,5 +1,6 @@
-import z from "zod";
+import z, { file } from "zod";
 import budgetsRepo from "../repos/budgetsRepo.js";
+import { transactionsService } from "./transactionService.js";
 
 const newBudget = z.object({
     unit: z.string(),
@@ -42,4 +43,21 @@ export const budgetService = {
         const createdBudget = data[0];
         return createdBudget;
     },
+    get: async (query) => {
+        const {unit, month, benefitType} = query;
+        const filter = {}
+        if (unit) filter.unit = unit
+        if (month) filter.month = month
+        if (benefitType) filter.benefitType = benefitType
+        const {data, error} = await budgetsRepo.get(filter)
+        if (error) throw error
+        const budgets = data
+        for (const b of budgets) {
+            const spends = await transactionsService.getByBudgetId(b.id)
+            const totalSpends = spends.reduce((acc, current) => acc + current.amount, 0)
+            b.spentAmount = totalSpends
+            b.remainingAmount = b.allocatedAmount - b.spentAmount
+        }
+        return budgets
+    }
 };

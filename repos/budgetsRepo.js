@@ -12,6 +12,7 @@ const repo = {
     },
     getById: async (budgetId) => {
         const {data, error} = await budgets.select().eq("id", budgetId)
+        return {data, error}
     }
 }
 
