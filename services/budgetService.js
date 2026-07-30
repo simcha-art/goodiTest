@@ -52,9 +52,9 @@ const budgetService = {
     get: async (query) => {
         const {unit, month, benefitType} = query;
         const filter = {}
-        if (unit) filter.unit = unit
-        if (month) filter.month = month
-        if (benefitType) filter.benefitType = benefitType
+        if (unit) filter.unit = unit;
+        if (month) filter.month = month;
+        if (benefitType) filter.benefitType = benefitType;
         const {data, error} = await budgetsRepo.get(filter)
         if (error) throw error
         const budgets = data
