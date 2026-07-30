@@ -8,7 +8,7 @@ const newBudget = z.object({
     allocatedAmount: z.number().int(),
 });
 
-const budgetService = {
+export const budgetService = {
     create: async (body) => {
         // valid data
         console.log("validation data");
@@ -18,12 +18,14 @@ const budgetService = {
             err.status = 400;
             throw err;
         }
-        console.log("data is valid")
+        console.log("data is valid");
         // is already exist
-        console.log("checking if budget already exist")
+        console.log("checking if budget already exist");
         const { unit, benefitType, month } = body;
-        const isExist = await budgetsRepo.get({ unit, benefitType, month });
+        const result1 = await budgetsRepo.get({ unit, benefitType, month });
+        const isExist = result1.data[0];
         if (isExist) {
+            console.log("existing: ", isExist);
             const err = new Error(
                 "budget already exist for this unit+month+benefitType",
             );
@@ -31,11 +33,13 @@ const budgetService = {
             throw err;
         }
         // create this budget
-        console.log("start creating budget")
-        const {data, error} = await budgetsRepo.create(body)
+        console.log("start creating budget");
+        const { data, error } = await budgetsRepo.create(body);
         if (error) {
-            throw error
+            throw error;
         }
-        return data
+        console.log("budget created");
+        const createdBudget = data[0];
+        return createdBudget;
     },
 };
